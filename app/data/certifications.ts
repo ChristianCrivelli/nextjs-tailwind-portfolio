@@ -13,6 +13,14 @@ export interface Certification {
 // to R + Intermediate R together are the real basis for the "R" skill claim.
 export const certifications: Certification[] = [
   {
+    title: 'Case Studies: Building Web Applications with Shiny in R',
+    issuer: 'DataCamp',
+    completedDate: '2026-11',
+    length: '4 hrs',
+    credentialId: '50,844,777',
+    pdfPath: '/certifications/case-studies-building-web-applications-with-shiny-in-r.pdf',
+  },
+  {
     title: 'Communicating with Data in the Tidyverse',
     issuer: 'DataCamp',
     completedDate: '2026-11',

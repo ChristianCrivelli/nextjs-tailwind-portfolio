@@ -204,6 +204,26 @@ export const projects: Project[] = [
     image: '/thumbnails/yt-summarizer.png',
   },
   {
+    slug: 'study-spot',
+    title: 'UM Study Spot',
+    type: 'webapp',
+    status: 'live',
+    oneLiner:
+      "A live crowd forecaster for Maastricht University's libraries, with an accuracy page that honestly scores its own forecasts against reality.",
+    description:
+      'Built with a team of four during MLH Global Hack Week: Builders Week (Nov 2026), this is a crowd-level forecaster for Maastricht University\'s Inner City and Randwyck libraries. A GitHub Actions workflow scrapes each library\'s live crowd meter every 15 minutes during opening hours — routed through an external cron trigger once GitHub\'s own schedule trigger proved unreliable — and writes the readings, each library\'s opening hours, and weather/daylight enrichment into Supabase, which also backs the forecasting pipeline and the live app. An ensemble of forecasting models (a seasonal-naive baseline, a weekday/time-of-day profile that adapts to today\'s live readings, and gradient boosting once enough history has built up) is combined by each model\'s own recent error and produces a 15-minute-resolution 24-hour forecast plus a 7-day outlook, each with an 80% confidence range. Rather than just claiming accuracy, the site publishes it: a nightly replay backtest — scoring every forecast against only the data that would have been available at the time — found next-hour forecasts naming the right crowd level about 9 times in 10 (29% smaller errors than just assuming nothing changes), honestly reported alongside the fact that forecasts 3–7 days out, still new and thin on data, get the right level only about 3 times in 10. The frontend is a static, no-build page that reads straight from Supabase and refreshes every five minutes, deployed on Vercel.',
+    tags: [
+      'Time-Series Forecasting (Ensemble)',
+      'Database Management (Supabase / PostgreSQL)',
+      'Scheduled Pipelines (GitHub Actions)',
+      'REST API Design',
+      'Python',
+    ],
+    liveUrl: 'https://um-study-spot.vercel.app/',
+    repoUrl: 'https://github.com/ChristianCrivelli/study_spot_UM',
+    image: '/project-thumb?title=UM%20Study%20Spot&type=webapp',
+  },
+  {
     slug: 'portfolio-site',
     title: 'Personal CV & Developer Portfolio',
     type: 'webapp',
