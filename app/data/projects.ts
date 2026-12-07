@@ -45,6 +45,21 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: 'equifax-governance-report',
+    title: 'Board Advisory Report: Equifax 2017 Data Breach',
+    type: 'research',
+    status: 'completed',
+    oneLiner:
+      "A board-level case analysis of the governance failure behind the 2017 Equifax breach, written for Maastricht University's Business Intelligence & Data Governance course.",
+    description:
+      'A board advisory report written for Maastricht University\'s Business Intelligence & Data Governance course (EBC4254), analyzing the 2017 Equifax breach — which exposed roughly 145 million consumers\' data — from the board\'s perspective rather than the technical one. The core finding: the breach was a governance failure, not bad luck, tracing the technical failure back to its root cause — no single executive owned security end to end. Working from Srinivasan, Pitcher & Goldberg\'s 2019 Harvard Business School case ("Data Breach at Equifax," 9-118-031), the report evaluates 22 alternatives across four distinct governance issues against six weighted decision criteria, drawing on data-governance and cybersecurity-governance research (Khatri & Brown; Proudfoot et al.; NIST SP 800-40) to ground the comparison. It recommends a CISO-to-CEO reporting line, a decision-rights matrix clarifying who owns what, and a closed-loop patch-verification process so a flagged vulnerability can\'t silently go unfixed — bundled into a phased 24-month implementation roadmap with named owners, a capacity check, and concrete KPIs. The analysis and recommendations are Christian\'s own; the source report itself is available on request rather than published here.',
+    tags: ['Critical / Statistical Reasoning'],
+    // no repoUrl/liveUrl/pdfPath on purpose — this is a written case report,
+    // not a coded project, and the source document is intentionally not
+    // linked or embedded (available on request, per the closing note above).
+    image: '/project-thumb?title=Board%20Advisory%20Report%3A%20Equifax%202017%20Data%20Breach&type=research',
+  },
+  {
     slug: 'album-recommender',
     title: 'Music Recommendation Webapp',
     type: 'webapp',
@@ -152,21 +167,18 @@ export const projects: Project[] = [
     slug: 'aging-simulator',
     title: 'Silver Tsunami Simulator',
     type: 'research',
-    status: 'completed',
+    status: 'in-progress',
     oneLiner:
-      'A Gompertz-Makeham mortality model feeding a fiscal-risk simulator — validated with breakeven and sensitivity analysis across four countries.',
+      'A Gompertz-Makeham mortality model feeding a national pension and healthcare fiscal-risk simulator.',
     description:
-      'A demographic-aging and fiscal-risk simulator: a Gompertz-Makeham mortality curve is calibrated to each country\'s real life expectancy, feeds a cohort-component population projection, and that projected age structure drives a pension + healthcare cost model (both as % of GDP) — chosen over a pure-fiscal or pure-biodemography angle for the hybrid view it gives. Validated across four countries (Japan, Italy, the US, India): a life-extension shock with no policy response consistently ends up worse than baseline, and raising the retirement age consistently helps — but an exact breakeven search shows neither lever alone, nor both stacked together, can fully offset a meaningful shock without reform well outside today\'s political range (retirement ages of 78–89, or pension-replacement-rate cuts of 34–80%, depending on the country). Three additive real-data corrections — sex-specific mortality curves, real starting age structure, real health-expenditure baselines — layer on top of the default simulation and are tested to compose correctly rather than silently override one another. A pytest suite covering the core numerical modules runs via GitHub Actions on every push.',
-    tags: ['Demographic / Population Modeling (Gompertz-Makeham)', 'Statistical Analysis', 'Python', 'Fiscal / Policy Simulation', 'CI/CD'],
+      'A demographic-aging and fiscal-risk simulator built around Gompertz-Makeham mortality curves feeding a national pension and healthcare cost model — chosen over a pure-fiscal or pure-biodemography angle for the hybrid view it gives. The current build walks through a single country (Japan) as a first pass, framed honestly as an illustrative case study rather than a validated cross-country result. A Tableau dashboard and a BRD, framed as a request from a pension-regulator/ministry-of-finance stakeholder, are in progress.',
+    tags: ['Demographic / Population Modeling (Gompertz-Makeham)', 'Statistical Analysis', 'Python', 'Fiscal / Policy Simulation'],
     // The full build (per-country Gompertz-Makeham fits, sex-specific
     // demography, real age-band/health-baseline calibration, three
     // notebooks, a test suite) lives here — longevity-fiscal-risk-simulator
     // was an earlier, near-empty stub.
     repoUrl: 'https://github.com/ChristianCrivelli/civic-freedom-development-analysis',
-    // Real output figure from notebooks/02_cross_country_comparison.ipynb:
-    // projected pension + health cost by scenario, for all four validated
-    // countries — the project's actual headline result.
-    image: '/thumbnails/aging-simulator.png',
+    image: '/project-thumb?title=Silver%20Tsunami%20Simulator&type=research',
     featured: true,
   },
   {
@@ -205,6 +217,26 @@ export const projects: Project[] = [
     tags: ['AI-Assisted Research (LLMs)', 'REST API Design', 'Scheduled Pipelines (GitHub Actions)', 'Python'],
     repoUrl: 'https://github.com/ChristianCrivelli/yt_video_summarizer',
     image: '/thumbnails/yt-summarizer.png',
+  },
+  {
+    slug: 'study-spot',
+    title: 'UM Study Spot',
+    type: 'webapp',
+    status: 'live',
+    oneLiner:
+      "A live crowd forecaster for Maastricht University's libraries, with an accuracy page that honestly scores its own forecasts against reality.",
+    description:
+      'Built with a team of four during MLH Global Hack Week: Builders Week (Nov 2026), this is a crowd-level forecaster for Maastricht University\'s Inner City and Randwyck libraries. A GitHub Actions workflow scrapes each library\'s live crowd meter every 15 minutes during opening hours — routed through an external cron trigger once GitHub\'s own schedule trigger proved unreliable — and writes the readings, each library\'s opening hours, and weather/daylight enrichment into Supabase, which also backs the forecasting pipeline and the live app. An ensemble of forecasting models (a seasonal-naive baseline, a weekday/time-of-day profile that adapts to today\'s live readings, and gradient boosting once enough history has built up) is combined by each model\'s own recent error and produces a 15-minute-resolution 24-hour forecast plus a 7-day outlook, each with an 80% confidence range. Rather than just claiming accuracy, the site publishes it: a nightly replay backtest — scoring every forecast against only the data that would have been available at the time — found next-hour forecasts naming the right crowd level about 9 times in 10 (29% smaller errors than just assuming nothing changes), honestly reported alongside the fact that forecasts 3–7 days out, still new and thin on data, get the right level only about 3 times in 10. The frontend is a static, no-build page that reads straight from Supabase and refreshes every five minutes, deployed on Vercel.',
+    tags: [
+      'Time-Series Forecasting (Ensemble)',
+      'Database Management (Supabase / PostgreSQL)',
+      'Scheduled Pipelines (GitHub Actions)',
+      'REST API Design',
+      'Python',
+    ],
+    liveUrl: 'https://um-study-spot.vercel.app/',
+    repoUrl: 'https://github.com/ChristianCrivelli/study_spot_UM',
+    image: '/project-thumb?title=UM%20Study%20Spot&type=webapp',
   },
   {
     slug: 'portfolio-site',
