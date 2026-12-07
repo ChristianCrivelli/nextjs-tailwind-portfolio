@@ -1,18 +1,7 @@
-'use client';
-
-import dynamic from 'next/dynamic';
-
-// Leaflet touches `window` at module-load time, which crashes Next.js's
-// server-side prerender of the homepage. Loading it via next/dynamic with
-// ssr:false keeps it entirely client-side. This indirection has to live in
-// its own 'use client' file because `dynamic(..., { ssr: false })` isn't
-// allowed directly inside a Server Component (page.tsx).
-export const JourneyMap = dynamic(
-  () => import('./journey-map').then((mod) => mod.JourneyMap),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="h-[420px] w-full animate-pulse rounded-lg border bg-neutral-100" />
-    ),
-  }
-);
+// Swapped to the static SVG map (app/components/journey-map-static.tsx) on
+// 2026-12-07 — CARTO's free basemap tiles started requiring an API key,
+// which broke the Leaflet-based map (app/components/journey-map.tsx, kept
+// around in case tiles get sorted out again and it's worth reviving). The
+// static version needs no window/SSR workaround, so this file is now a
+// plain re-export rather than a next/dynamic(..., { ssr: false }) loader.
+export { JourneyMap } from './journey-map-static';
