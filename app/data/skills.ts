@@ -14,10 +14,7 @@ export const skillCategories: SkillCategory[] = [
     category: 'Languages & Querying',
     icon: 'code',
     // Python, R, SQL: Bachelor's coursework + DataCamp (Introduction to R,
-    // Intermediate R, Introduction to the Tidyverse, Communicating with Data
-    // in the Tidyverse, Case Studies: Building Web Applications with Shiny
-    // in R, Python Developer track — see app/data/certifications.ts).
-    // TypeScript: this site.
+    // Python Developer track). TypeScript: this site.
     skills: ['Python', 'R', 'SQL', 'TypeScript'],
   },
   {
@@ -41,9 +38,8 @@ export const skillCategories: SkillCategory[] = [
     category: 'Data Engineering & Pipelines',
     icon: 'pipeline',
     // Data Engineering and Data Governance: Bachelor's coursework. The rest:
-    // civicus-api's monthly scheduled scrape/refresh, Notion Anki Flashcard
-    // Sync's GitHub Actions gather step, and UM Study Spot's 15-minute
-    // scrape-to-forecast pipeline into Supabase.
+    // civicus-api's monthly scheduled scrape/refresh, and Notion Anki
+    // Flashcard Sync's GitHub Actions gather step.
     skills: ['ETL & Data Governance', 'Scheduled Pipelines (GitHub Actions)', 'REST API Design'],
   },
   {
