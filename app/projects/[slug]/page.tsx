@@ -93,6 +93,31 @@ export default async function ProjectPage({
               {project.description}
             </p>
           </div>
+
+          {project.embeds && project.embeds.length > 0 && (
+            <div className="mt-8 space-y-8 border-t pt-6" style={{ borderColor: 'var(--border-soft)' }}>
+              {project.embeds.map((embed) => (
+                <div key={embed.url}>
+                  <h2 className="mb-3 text-sm font-medium" style={{ color: 'var(--ink-muted)' }}>
+                    {embed.title}
+                  </h2>
+                  <iframe
+                    src={embed.url}
+                    title={embed.title}
+                    loading="lazy"
+                    className="mx-auto block w-full"
+                    style={{
+                      maxWidth: 900,
+                      height: 650,
+                      border: 'none',
+                      borderRadius: 14,
+                      boxShadow: 'var(--card-shadow)',
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </article>

@@ -72,7 +72,9 @@ export const skillCategories: SkillCategory[] = [
     // plus the longevity simulator's LLM integration; critical analysis
     // from the Bachelor's course "An Analytical Approach to Separating Fact
     // from Fiction" (put into practice catching the spurious correlation in
-    // the Fast Food & Gaming Stock Correlation Study).
+    // the Fast Food & Gaming Stock Correlation Study) and the Master's
+    // Equifax board advisory report (see app/data/projects.ts,
+    // equifax-governance-report).
     skills: ['Git / GitHub', 'Notion API', 'AI-Assisted Research (LLMs)', 'Critical / Statistical Reasoning'],
   },
 ];

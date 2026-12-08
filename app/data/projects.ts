@@ -22,6 +22,11 @@ export interface Project {
   // thesis-only fields
   abstract?: string;
   pdfPath?: string;        // e.g. /thesis.pdf
+  // Standalone, genuinely interactive HTML pages (not just a static image) —
+  // e.g. a Plotly/D3 chart — hosted elsewhere (typically GitHub Pages) and
+  // embedded via iframe on the project's own detail page only (never on the
+  // card). See app/projects/[slug]/page.tsx for the sizing rationale.
+  embeds?: { title: string; url: string }[];
 }
 
 export const projects: Project[] = [
@@ -161,6 +166,21 @@ export const projects: Project[] = [
     // Real output figure from the repo (outputs/zone_efficiency_full.png):
     // the Pareto-efficient vs. dominated shot-zone court charts.
     image: '/thumbnails/2vs3.png',
+    // Standalone interactive charts (outputs/*_interactive.html in the repo),
+    // served via GitHub Pages and embedded below the description on the
+    // project's detail page — hoverable player headshots, not just a static
+    // PNG. Requires GitHub Pages enabled on the repo (Settings > Pages,
+    // branch main, folder /) so these URLs resolve.
+    embeds: [
+      {
+        title: '2 vs 3: expected value from 2s vs. from 3s, 2025–26 season',
+        url: 'https://christiancrivelli.github.io/nba-shot-efficiency-pareto-model/outputs/two_vs_three_2025_26_interactive.html',
+      },
+      {
+        title: 'Top 100 highest-scoring player-seasons since 1996–97',
+        url: 'https://christiancrivelli.github.io/nba-shot-efficiency-pareto-model/outputs/two_vs_three_historic_top100_interactive.html',
+      },
+    ],
     featured: true,
   },
   {

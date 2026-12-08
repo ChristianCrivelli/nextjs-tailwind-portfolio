@@ -26,8 +26,12 @@ export const education: EducationEntry[] = [
     startDate: '2026-08',
     endDate: '2027-07',
     status: 'in-progress',
+    // "Business Intelligence and Data Governance" moved here from
+    // plannedCoursework (2026-12) on completion of the Equifax board
+    // advisory report deliverable — see app/data/projects.ts
+    // (equifax-governance-report).
+    relevantCoursework: ['Business Intelligence and Data Governance'],
     plannedCoursework: [
-      'Business Intelligence and Data Governance',
       'Machine Learning for Smart Services',
       'Smart Service Skills',
       'Smart Service Project',

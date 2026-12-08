@@ -23,4 +23,17 @@ export const leadership: LeadershipEntry[] = [
     ],
     tags: ['Nonprofit Governance / Leadership', 'IT Administration', 'Data Science & Analytics (Volunteer)'],
   },
+  {
+    organization: 'GDB Leça',
+    role: 'Capitão da equipa (Team Captain)',
+    startDate: '2019-01',
+    endDate: '2023-01',
+    location: 'Portugal',
+    highlights: [
+      'Captained the basketball team for four years, from age 14 to 18.',
+      'Won the "Farol" tournament outright.',
+      'Won two district championship titles.',
+    ],
+    tags: ['Team Leadership (Youth Sports)'],
+  },
 ];
